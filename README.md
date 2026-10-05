@@ -1,4 +1,4 @@
-﻿# Transcoder
+# Transcoder
 
 <p align="center">
   <img src="assets/transcoder.png" alt="Transcoder" width="128" />
@@ -15,7 +15,7 @@
 
 ## What is Transcoder?
 
-**Transcoder re-encodes videos to HEVC (H.265) at a bitrate you choose** — smaller files, same resolution family, without you fighting ffmpeg by hand.
+**Transcoder re-encodes videos to HEVC (H.265) at a bitrate you choose** - smaller files, same resolution family, without you fighting ffmpeg by hand.
 
 Drop a folder of MKVs, pick an engine (default **RTX** on NVIDIA), a quality preset (default **P7**), and a target bitrate (default **18 Mbps**). Click **Start**. Finished files land in a `\transcode\` folder next to your source.
 
@@ -25,18 +25,18 @@ If the source has fancy HDR metadata (Dolby Vision RPU, HDR10+, HLG+), the app t
 
 | Step | In plain words |
 |------|----------------|
-| **1 · Probe** | Read the file with ffprobe + MediaInfo (size, bitrate, HDR type). |
-| **2 · Encode** | Compress to HEVC — **NVEnc** (RTX), **QSV** (Intel), or **x265** (CPU). |
-| **3 · Inject** | Put RPU / HDR10+ / HLG+ metadata back when the source had it. |
-| **4 · Mux** | Rebuild the MKV with video + original audio/subtitle tracks (`mkvmerge`). |
+| **1 - Probe** | Read the file with ffprobe + MediaInfo (size, bitrate, HDR type). |
+| **2 - Encode** | Compress to HEVC - **NVEnc** (RTX), **QSV** (Intel), or **x265** (CPU). |
+| **3 - Inject** | Put RPU / HDR10+ / HLG+ metadata back when the source had it. |
+| **4 - Mux** | Rebuild the MKV with video + original audio/subtitle tracks (`mkvmerge`). |
 
 ### Engines (quick guide)
 
 | Engine | Notes |
 |--------|--------|
-| **RTX** (default) | NVIDIA NVEnc — fast; presets **P1–P7** (P7 = best quality) |
-| **Intel GPU** | QSV path — levels L7→L1 |
-| **CPU / CPU (CUDA)** | x265 software — slower, preset UltraFast→Placebo |
+| **RTX** (default) | NVIDIA NVEnc - fast; presets **P1-P7** (P7 = best quality) |
+| **Intel GPU** | QSV path - levels L7->L1 |
+| **CPU / CPU (CUDA)** | x265 software - slower, preset UltraFast->Placebo |
 
 Bitrate presets include 72 / 25 / 18 / 8 Mbps or custom.
 
@@ -48,13 +48,13 @@ Bitrate presets include 72 / 25 / 18 / 8 Mbps or custom.
   <img src="assets/gui-main.png" alt="Transcoder main window" width="480" />
 </p>
 
-<p align="center"><em>Main window — drop files, Probe → Encode → Inject → Mux.</em></p>
+<p align="center"><em>Main window - drop files, Probe -> Encode -> Inject -> Mux.</em></p>
 
 <p align="center">
   <img src="assets/gui-settings.png" alt="Transcoder Settings" width="360" />
 </p>
 
-<p align="center"><em>Settings — engine / GPU / quality / bitrate, destination, App update, Pushover.</em></p>
+<p align="center"><em>Settings - engine / GPU / quality / bitrate, destination, App update, Pushover.</em></p>
 
 ---
 
@@ -62,8 +62,8 @@ Bitrate presets include 72 / 25 / 18 / 8 Mbps or custom.
 
 1. Install from [Releases](https://github.com/aberthil/Transcoder-releases/releases/latest) and open **Transcoder**.  
 2. **Browse** or **drag-and-drop** videos / a folder.  
-3. Optional: **Settings** → engine (RTX / Intel / CPU), preset, bitrate, destination.  
-4. **+ Add to Queue** (or **Add All**) → **Start**.  
+3. Optional: **Settings** -> engine (RTX / Intel / CPU), preset, bitrate, destination.  
+4. **+ Add to Queue** (or **Add All**) -> **Start**.  
 5. When it finishes, open the `\transcode\` folder beside your source.
 
 **Queue / Log / Settings** sit top-right. Pause and Cancel work while a job runs. Optional Pushover alerts when each file or the whole queue completes.
@@ -91,7 +91,7 @@ Installs to `C:\DolbyVisionScripts\Transcoder` by default. Settings / Pushover /
 |--|--|
 | OS | Windows 10/11 **x64** |
 | GPU | **NVIDIA** recommended for RTX path; Intel QSV or CPU also work |
-| Disk | Output size depends on bitrate × duration — plan accordingly |
+| Disk | Output size depends on bitrate x duration - plan accordingly |
 
 Encode tools ship inside Setup (no scavenger hunt for NVEncC / mkvmerge / etc.).
 
@@ -103,7 +103,7 @@ Encode tools ship inside Setup (no scavenger hunt for NVEncC / mkvmerge / etc.).
 2. Run Setup (admin)  
 3. Launch **Transcoder** from the Finish page / Start Menu  
 
-**Update the app:** Settings → App update → Check → Update & Install  
+**Update the app:** Settings -> App update -> Check -> Update & Install  
 (keeps AppData userdata)
 
 ---
